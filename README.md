@@ -22,9 +22,9 @@ Authors: Gonçalo M. Quinta, Rui André, Adam Burchardt, Karol Życzkowski
 
 Location: Section Four, subsection B, page eight, left column, paragraph beginning “The construction described above breaks down”. The definition is in Section Three, page three, right column.
 
-Quinta, André, Burchardt and Życzkowski proposed the nonexistence of a pure one-resistant five-qubit state after testing families of Majorana configurations. Han, Zhang and Zhang later gave the five-cycle graph state as a counterexample. The fixed Trureturing theorem proves strong one-resistance of the same state and supplies the formal witness for the ordinary case.
+Quinta, André, Burchardt and Życzkowski conjectured nonexistence after testing families of Majorana configurations. Trureturing’s theorem on strong one-resistance gives the normalized pure five-cycle graph state as a counterexample. It proves genuine multipartite entanglement initially and after every single-qubit loss, and full separability after every two-qubit loss. Full separability implies biseparability, so genuine multipartite entanglement implies ordinary entanglement in the initial state and the single-loss marginals.
 
-Previous manuscript commit: `a3af3b24261c95fb3bd3bf28cde72b9b241b146e`
+Previous manuscript commit: `60ac95a4c14873b6e9699ed087d8e9e301871596`
 
 ## 中文题名
 
