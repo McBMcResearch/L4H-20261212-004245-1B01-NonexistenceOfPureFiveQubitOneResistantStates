@@ -34,8 +34,8 @@
         "locator": "Section Four, subsection B, page eight, left column, paragraph beginning “The construction described above breaks down”. The definition is in Section Three, page three, right column.",
         "path": "README.md",
         "prior_credit": "Quinta, André, Burchardt and Życzkowski proposed the nonexistence of a pure one-resistant five-qubit state after testing families of Majorana configurations. Han, Zhang and Zhang later gave the five-cycle graph state as a counterexample. The fixed Trureturing theorem proves strong one-resistance of the same state and supplies the formal witness for the ordinary case.",
-        "revision": "a3af3b24261c95fb3bd3bf28cde72b9b241b146e",
-        "sha256": "c98cf363efb27c62d26b8da7ceebf246b2c21e3c53ef0546c31ed878b0325583"
+        "revision": "60ac95a4c14873b6e9699ed087d8e9e301871596",
+        "sha256": "1570e0ec0499f6509643bba618541838ab376bf0ee7e845213758b5a6d03652c"
       },
       "state": "preparing",
       "target_digest": "539ed973c0293fe9c87bbb144b6dc564b7594190e99223c333606e252765e551"
