@@ -16,6 +16,28 @@ Gonçalo M. Quinta, Rui André, Adam Burchardt and Karol Życzkowski, Cut-resist
 
 Each of the five parties has a two-dimensional complex Hilbert space. A state is fully separable if it is a finite convex combination of tensor products of single-party positive semidefinite trace-one density matrices. Entangled means failure of full separability.
 
+## Source attribution
+
+Authors: Gonçalo M. Quinta, Rui André, Adam Burchardt, Karol Życzkowski
+
+Location: Section Four, subsection B, page eight, left column, paragraph beginning “The construction described above breaks down”. The definition is in Section Three, page three, right column.
+
+Quinta, André, Burchardt and Życzkowski proposed the nonexistence of a pure one-resistant five-qubit state after testing families of Majorana configurations. Han, Zhang and Zhang later gave the five-cycle graph state as a counterexample. The fixed Trureturing theorem proves strong one-resistance of the same state and supplies the formal witness for the ordinary case.
+
+Previous manuscript commit: `a3af3b24261c95fb3bd3bf28cde72b9b241b146e`
+
+## 中文题名
+
+五比特一抗损纯态不存在猜测
+
+## 中文题面
+
+Quinta、André、Burchardt 和 Życzkowski 猜测五比特一抗损纯态可能不存在。准确地说，他们猜测不存在同时满足下列三条的单位向量 $\psi\in(\mathbb C^2)^{\otimes 5}$。令 $\rho=|\psi\rangle\langle\psi|$。对任意失去的比特集合 $J$，记 $\rho_J=\operatorname{Tr}_J(\rho)$ 为保留比特上的约化态。
+
+1. 初态 $\rho$ 是纠缠态。
+2. 对每个满足 $|J|=1$ 的 $J\subseteq\{1,2,3,4,5\}$，约化态 $\rho_J$ 是纠缠态。
+3. 对每个满足 $|J|=2$ 的 $J\subseteq\{1,2,3,4,5\}$，约化态 $\rho_J$ 是完全可分态。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
