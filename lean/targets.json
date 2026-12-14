@@ -24,6 +24,30 @@
           "value": "这个猜测同时固定参与方数量和局部维数，考查五比特纯态能否在任意丢失一方后保持纠缠，并在任意丢失两方后变为完全可分。"
         }
       },
+      "review": {
+        "boundary_cases": "J 为空由初态条件处理。J 大小为一或二由两个独立全称条款处理。更多损失的完全可分性是双损失条款经偏迹复合的推论。",
+        "correspondence": {
+          "conclusion": "冻结命题主张上述纯态不存在。它的否定给出反例，两种方向各自回答五比特一抗损纯态的存在性。",
+          "correspondence": "Fin 5 标签与题面一至五双射对应，Bool 局部基给出三十二维张量空间。外积对角和为单位范数平方，偏迹与凸分解均按计算基逐元素表达。",
+          "definitions": "取第三节 Definition of m-resistance 中的 N=5 与 m=1。单位振幅给出秩一纯态，偏迹消去相应的维数二局部空间，普通纠缠由完全可分的否定表示。",
+          "hypotheses": "存在量化中的同一五比特状态满足单位范数，初态纠缠，所有五个单比特约化纠缠，并且所有十个双比特损失约化完全可分。",
+          "reviewer": "site-review-LBrkQrc2vOXgnkMKuOl-LCXqoc3woJiteOLggUISS6M",
+          "scope": "原段先排除两类变形 Majorana 对称族，再提出对任意五比特纯态的非存在猜测。第十页的表一对该组参数使用局部维数四，第五节猜想允许选取局部维数，第十页开放问题 a 还量化 N 和 m。本题依第三节定义对每个指定大小的损失集合取偏迹，覆盖固定五比特的独立猜测。",
+          "source_statement": "arXiv:1908.10390v1 第八页左栏，以 “The construction described above breaks down” 开头的段落写道 “Evidently, this does not prove that a pure 1-resistant state of 5 qubits does not exist, although it is tantalizing to conjecture it, given that pure states with certain entanglement properties under partial trace do not exist.” 第三页右栏 Definition (m-resistance) 给出初态纠缠与两种损失条件。"
+        },
+        "dependencies": "原文依据 arXiv:1908.10390v1 第三页右栏及第八页左栏。冻结命题用标准有限维张量积和偏迹。完整否证依赖固定的 CycleFiveStrongOneResistance.result、图态归一化，以及在五方和四方系统中将完全可分分解按任一非平凡二分切分重组。",
+        "domains": "固定五个带标签的、局部复维数为二的系统。候选态遍历所有归一化复振幅，两个全称条件遍历指定大小的全部损失集合。",
+        "evidence": {
+          "audit_sha256": "2fd385f4a193fb97612dd64e17478b296f6c5fb6d8f76bae38d0db81cce3d321",
+          "owner_pull_request": 1,
+          "proposal_sha256": "628fce13aacea32219f07b7d2eea3110e4e1ad29060ff961603c1ed1eef8d5d9"
+        },
+        "nonvacuity": "候选域有规范计算基向量，五个单损失和十个双损失均实际存在。不同的纯态可分别满足部分条件，故全部条件须用同一个见证。",
+        "preparer": "site-publication-5d5d7cdf0611d9bde21427b8cde489346180e5bd",
+        "reviewer": "site-review-LBrkQrc2vOXgnkMKuOl-LCXqoc3woJiteOLggUISS6M",
+        "source_sha256": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d",
+        "target_digest": "539ed973c0293fe9c87bbb144b6dc564b7594190e99223c333606e252765e551"
+      },
       "source": {
         "authors": [
           "Gonçalo M. Quinta",
@@ -37,7 +61,7 @@
         "revision": "5d5d7cdf0611d9bde21427b8cde489346180e5bd",
         "sha256": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "539ed973c0293fe9c87bbb144b6dc564b7594190e99223c333606e252765e551"
     }
   }
