@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Quinta, André, Burchardt and Życzkowski suggested that no pure one-resistant state of five qubits exists. In precise terms, their conjecture is that no unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ has all three properties below. Let $\\rho=|\\psi\\rangle\\langle\\psi|$",
+      "id": "pure-five-qubit-nonexistence",
+      "lean_fragment": "¬ ∃ ψ : (Fin 5 → Bool) → ℂ,\n    let ρ := Matrix.vecMulVec ψ (star ψ)\n    (∑ x : Fin 5 → Bool, ρ x x) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for a set $J$ of qubits write $\\rho_J=\\operatorname{Tr}_J(\\rho)$ for the state on the remaining qubits.",
+      "id": "loss-as-partial-trace",
+      "lean_fragment": "let marginal :=\n    fun (ρ : Matrix (Fin 5 → Bool) (Fin 5 → Bool) ℂ) (J : Finset (Fin 5)) =>\n      fun (x y : {v : Fin 5 // v ∉ J} → Bool) =>\n        let join := fun (z : J → Bool) (u : {v : Fin 5 // v ∉ J} → Bool) (v : Fin 5) =>\n          if h : v ∈ J then z ⟨v, h⟩ else u ⟨v, h⟩\n        ∑ z : J → Bool, ρ (join z x) (join z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The initial state $\\rho$ is entangled.",
+      "id": "initial-entangled",
+      "lean_fragment": "(¬ fullySeparable ρ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $J\\subseteq\\{1,2,3,4,5\\}$ with $|J|=1$, the reduced state $\\rho_J$ is entangled.",
+      "id": "every-single-loss",
+      "lean_fragment": "(∀ J : Finset (Fin 5), J.card = 1 → ¬ fullySeparable (marginal ρ J))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every $J\\subseteq\\{1,2,3,4,5\\}$ with $|J|=2$, the reduced state $\\rho_J$ is fully separable.",
+      "id": "every-double-loss",
+      "lean_fragment": "(∀ J : Finset (Fin 5), J.card = 2 → fullySeparable (marginal ρ J))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state is fully separable if it is a finite convex combination of tensor products of single-party positive semidefinite trace-one density matrices. Entangled means failure of full separability.",
+      "id": "full-separability",
+      "lean_fragment": "∃ (k : ℕ) (p : Fin k → ℝ)\n        (σ : Fin k → V → {D : CStarMatrix Bool Bool ℂ // 0 ≤ D ∧ Matrix.trace D = 1}),\n        (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n          ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d5d7cdf0611d9bde21427b8cde489346180e5bd",
+  "reading": {
+    "en": {
+      "contribution": "The target transcribes the original nonexistence conjecture as one proposition, using a unit pure state, partial traces, and full separability. A five-cycle witness satisfying both loss requirements gives its negation.",
+      "credit": "Gonçalo M. Quinta, Rui André, Adam Burchardt and Karol Życzkowski proposed the conjecture in arXiv:1908.10390v1, Section IV B, page 8. The pinned Trureturing theorem gives a complete counterexample. The Han, Zhang and Zhang citation supplies publication context with a primary-text evidence gap recorded in the audit.",
+      "motivation": "The pure five-qubit conjecture arose after the Majorana construction failed at one loss. The question fixes local dimension two and tests every allowed lost subset.",
+      "statement": "Quinta, André, Burchardt and Życzkowski suggested that no pure one-resistant state of five qubits exists. In precise terms, their conjecture is that no unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ has all three properties below. Let $\\rho=|\\psi\\rangle\\langle\\psi|$, and for a set $J$ of qubits write $\\rho_J=\\operatorname{Tr}_J(\\rho)$ for the state on the remaining qubits.\n\n1. The initial state $\\rho$ is entangled.\n2. For every $J\\subseteq\\{1,2,3,4,5\\}$ with $|J|=1$, the reduced state $\\rho_J$ is entangled.\n3. For every $J\\subseteq\\{1,2,3,4,5\\}$ with $|J|=2$, the reduced state $\\rho_J$ is fully separable.",
+      "title": "The conjectured nonexistence of pure five-qubit one-resistant states"
+    },
+    "zh": {
+      "contribution": "冻结目标用单位纯态、偏迹和完全可分性的矩阵表示复述非存在猜测。任一同时满足初态、所有单损失和所有双损失要求的五比特纯态即可否证它。",
+      "credit": "Gonçalo M. Quinta、Rui André、Adam Burchardt 和 Karol Życzkowski 在 arXiv:1908.10390v1 第四节 B 小节第八页提出猜测。现有完整反例归于所引固定 Trureturing 定理。Han 等人的引文提供后续文献背景，书面证明的原文定位缺口记入本次审核。",
+      "motivation": "作者研究对称 Majorana 构造时，在五比特一抗损处遇到例外，继而提出适用于任意五比特纯态的猜测。",
+      "statement": "Quinta、André、Burchardt 和 Życzkowski 猜测五比特一抗损纯态可能不存在。准确地说，他们猜测不存在同时满足下列三条的单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$。令 $\\rho=|\\psi\\rangle\\langle\\psi|$。对任意失去的比特集合 $J$，记 $\\rho_J=\\operatorname{Tr}_J(\\rho)$ 为保留比特上的约化态。\n\n1. 初态 $\\rho$ 是纠缠态。\n2. 对每个满足 $|J|=1$ 的 $J\\subseteq\\{1,2,3,4,5\\}$，约化态 $\\rho_J$ 是纠缠态。\n3. 对每个满足 $|J|=2$ 的 $J\\subseteq\\{1,2,3,4,5\\}$，约化态 $\\rho_J$ 是完全可分态。",
+      "title": "五比特一抗损纯态不存在猜测"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004245-1B01-NonexistenceOfPureFiveQubitOneResistantStates",
+  "review_scope": {
+    "boundary_cases": "J 为空由初态条件处理。J 大小为一或二由两个独立全称条款处理。更多损失的完全可分性是双损失条款经偏迹复合的推论。",
+    "correspondence": {
+      "conclusion": "冻结命题主张上述纯态不存在。它的否定给出反例，两种方向各自回答五比特一抗损纯态的存在性。",
+      "correspondence": "Fin 5 标签与题面一至五双射对应，Bool 局部基给出三十二维张量空间。外积对角和为单位范数平方，偏迹与凸分解均按计算基逐元素表达。",
+      "definitions": "取第三节 Definition of m-resistance 中的 N=5 与 m=1。单位振幅给出秩一纯态，偏迹消去相应的维数二局部空间，普通纠缠由完全可分的否定表示。",
+      "hypotheses": "存在量化中的同一五比特状态满足单位范数，初态纠缠，所有五个单比特约化纠缠，并且所有十个双比特损失约化完全可分。",
+      "reviewer": "site-review-LBrkQrc2vOXgnkMKuOl-LCXqoc3woJiteOLggUISS6M",
+      "scope": "原段先排除两类变形 Majorana 对称族，再提出对任意五比特纯态的非存在猜测。第十页的表一对该组参数使用局部维数四，第五节猜想允许选取局部维数，第十页开放问题 a 还量化 N 和 m。本题依第三节定义对每个指定大小的损失集合取偏迹，覆盖固定五比特的独立猜测。",
+      "source_statement": "arXiv:1908.10390v1 第八页左栏，以 “The construction described above breaks down” 开头的段落写道 “Evidently, this does not prove that a pure 1-resistant state of 5 qubits does not exist, although it is tantalizing to conjecture it, given that pure states with certain entanglement properties under partial trace do not exist.” 第三页右栏 Definition (m-resistance) 给出初态纠缠与两种损失条件。"
+    },
+    "dependencies": "原文依据 arXiv:1908.10390v1 第三页右栏及第八页左栏。冻结命题用标准有限维张量积和偏迹。完整否证依赖固定的 CycleFiveStrongOneResistance.result、图态归一化，以及在五方和四方系统中将完全可分分解按任一非平凡二分切分重组。",
+    "domains": "固定五个带标签的、局部复维数为二的系统。候选态遍历所有归一化复振幅，两个全称条件遍历指定大小的全部损失集合。",
+    "nonvacuity": "候选域有规范计算基向量，五个单损失和十个双损失均实际存在。不同的纯态可分别满足部分条件，故全部条件须用同一个见证。",
+    "preparer": "site-publication-5d5d7cdf0611d9bde21427b8cde489346180e5bd",
+    "reviewer": "site-review-LBrkQrc2vOXgnkMKuOl-LCXqoc3woJiteOLggUISS6M",
+    "source_sha256": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d",
+    "target_digest": "539ed973c0293fe9c87bbb144b6dc564b7594190e99223c333606e252765e551"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonçalo M. Quinta",
+      "Rui André",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Four, subsection B, page eight, left column, paragraph beginning “The construction described above breaks down”. The definition is in Section Three, page three, right column.",
+    "path": "README.md",
+    "prior_credit": "Quinta, André, Burchardt and Życzkowski conjectured nonexistence after testing families of Majorana configurations. Trureturing’s theorem on strong one-resistance gives the normalized pure five-cycle graph state as a counterexample. It proves genuine multipartite entanglement initially and after every single-qubit loss, and full separability after every two-qubit loss. Full separability implies biseparability, so genuine multipartite entanglement implies ordinary entanglement in the initial state and the single-loss marginals.",
+    "revision": "5d5d7cdf0611d9bde21427b8cde489346180e5bd",
+    "sha256": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d"
+  },
+  "source_digest": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d",
+  "sources": {
+    "README.md": {
+      "sha256": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let fullySeparable :\n      {V : Type} → [Fintype V] → [DecidableEq V] →\n        Matrix (V → Bool) (V → Bool) ℂ → Prop :=\n    fun {V} _ _ ρ =>\n      ∃ (k : ℕ) (p : Fin k → ℝ)\n        (σ : Fin k → V → {D : CStarMatrix Bool Bool ℂ // 0 ≤ D ∧ Matrix.trace D = 1}),\n        (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n          ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n  let marginal :=\n    fun (ρ : Matrix (Fin 5 → Bool) (Fin 5 → Bool) ℂ) (J : Finset (Fin 5)) =>\n      fun (x y : {v : Fin 5 // v ∉ J} → Bool) =>\n        let join := fun (z : J → Bool) (u : {v : Fin 5 // v ∉ J} → Bool) (v : Fin 5) =>\n          if h : v ∈ J then z ⟨v, h⟩ else u ⟨v, h⟩\n        ∑ z : J → Bool, ρ (join z x) (join z y)\n  ¬ ∃ ψ : (Fin 5 → Bool) → ℂ,\n    let ρ := Matrix.vecMulVec ψ (star ψ)\n    (∑ x : Fin 5 → Bool, ρ x x) = 1 ∧\n      (¬ fullySeparable ρ) ∧\n      (∀ J : Finset (Fin 5), J.card = 1 → ¬ fullySeparable (marginal ρ J)) ∧\n      (∀ J : Finset (Fin 5), J.card = 2 → fullySeparable (marginal ρ J))\n",
+    "state": "preparing",
+    "target_digest": "539ed973c0293fe9c87bbb144b6dc564b7594190e99223c333606e252765e551"
+  },
+  "target_id": "proposition"
+}

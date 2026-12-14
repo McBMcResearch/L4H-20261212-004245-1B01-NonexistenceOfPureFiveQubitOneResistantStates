@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零向量因迹为零排除。任意全局相位产生相同投影，因而归一化向量的枚举覆盖所有纯态射线。",
+      "clause": "pure-five-qubit-nonexistence",
+      "conclusion": "猜测断言满足全套条件的单位向量不存在。一个符合全部条件的纯态即可否证整条猜测。",
+      "definitions": "五个 Bool 指标张成三十二维复计算基，矩阵元素是 ψ(x) 与 ψ(y) 的复共轭之积，表示纯态投影。",
+      "dependencies": "此条依赖复共轭、秩一外积和有限基上的迹。后三个条款对同一外积及其偏迹判断纠缠。",
+      "hypotheses": "归一化由密度矩阵的迹等于一表达。这一等式就是所有三十二个振幅的平方模之和等于一。",
+      "nonvacuity": "计算基向量和五比特 GHZ 向量都满足单位范数，故候选域非空，其余合取项具体筛选抗损性质。",
+      "quantifiers": "外层否定覆盖全体五比特振幅函数。归一化、初态以及每种损失的条件作用于同一个存在量化的 ψ。",
+      "scope_and_credit": "第四节 B 小节第八页左栏由原作者提出非存在猜测，变量覆盖全部纯态，含前文讨论的对称族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集只有一个空赋值，偏迹等于原态。丢一比特时每元素求两项，丢两比特时求四项。",
+      "clause": "loss-as-partial-trace",
+      "conclusion": "所得矩阵以其余比特为行列索引。它在原态是迹一正矩阵时仍是迹一正矩阵。",
+      "definitions": "偏迹在被消去指标的对角上求和。join 把丢失位的 z 与保留位的 x 或 y 合回同一五位索引。",
+      "dependencies": "由 Finset 的成员判定确定补集，依赖计算基的完备性和偏迹在该基下的对角求和公式。",
+      "hypotheses": "每个局部空间为二维，故每个丢失位用 Bool 编码。J 是有限集合，每个位最多丢失一次。",
+      "nonvacuity": "每个丢失集合都有全零赋值，对应约化矩阵也总有保留位的计算基态可作行列索引。",
+      "quantifiers": "对给定的丢失集合 J 和补集的任意行列指标 x、y，求和遍历丢失子系统的全部布尔基底 z。",
+      "scope_and_credit": "第三节第三页右栏明确使用 partial trace。这里把原作者的子系统损失写成基底坐标，保持同一运算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果初态有完全可分分解，任意偏迹只删除迹一的局部因子，所以其所有单损失约化也完全可分。",
+      "clause": "initial-entangled",
+      "conclusion": "非完全可分是原定义对初态的要求。初态与所有单损失和双损失条件作合取。",
+      "definitions": "初态纠缠指它无法分解成所有五个单方密度矩阵张量积的有限凸组合。",
+      "dependencies": "依赖归一化外积和逐方完全可分定义。偏迹保持完全可分也说明此条件与单损失要求相容。",
+      "hypotheses": "矩阵 ρ 由同一归一化纯态得到，行列均由完整五比特基底索引，没有额外状态参数。",
+      "nonvacuity": "完全乘积纯态违反这个条件，而五比特 GHZ 纯态满足初态纠缠，表明条件确有区分力。",
+      "quantifiers": "对外层同一候选 ψ 判定其完整五方密度矩阵的纠缠性，此条对应损失零个比特时的条件。",
+      "scope_and_credit": "此条直接对应原作者定义的起句 “An entangled state of N parties”。它保留普通纠缠的用语。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只要存在一个丢失比特导致完全可分，此条就失败。对其他损失大小的集合蕴含式不施加条件。",
+      "clause": "every-single-loss",
+      "conclusion": "每个四比特约化态均须排除完全可分的有限凸分解，正对应一次任意丢失后仍纠缠。",
+      "definitions": "J.card 等于一挑出单损失。保留的是四比特，其密度矩阵以四位布尔串为索引。",
+      "dependencies": "依赖偏迹对丢失位求和与同一完全可分谓词。真正多体纠缠会推出这里要求的普通纠缠。",
+      "hypotheses": "以原态的同一个秩一投影构造各约化态。索引从零还是从一开始仅是五标签间的双射。",
+      "nonvacuity": "五个单元素集合均存在。计算基乘积态在每个单损失下仍可分，表明该条件不是自动满足。",
+      "quantifiers": "全称量词覆盖五个单元素丢失集合，每个集合取同一候选纯态的偏迹。",
+      "scope_and_credit": "第三节定义的第一条使用 any m of its N subsystems，取 m 为一后逐一覆盖五个可丢失标签。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个双损失约化的可分性不足以满足该条。更多损失包含某个双失集合，可用偏迹复合推出。",
+      "clause": "every-double-loss",
+      "conclusion": "所有三比特双损失约化态都完全可分。再做偏迹时局部被删因子的迹为一，仍保持完全可分。",
+      "definitions": "偏迹保留其余三个局部空间。完全可分要求三个局部密度矩阵相乘后以非负归一权重混合。",
+      "dependencies": "依赖偏迹复合以及迹一局部算子的乘积分解。逐项偏迹保留混合系数及剩余局部迹一性。",
+      "hypotheses": "每个 J 是两个不同标签构成的集合，并对同一归一化纯态做无条件偏迹。",
+      "nonvacuity": "十个丢失对都存在，且乘积纯态的每个三比特约化确有一个系数为一的完全可分分解。",
+      "quantifiers": "全称量词覆盖五比特中的十个双元素集合。每个三比特约化态可各自采用不同的凸分解。",
+      "scope_and_credit": "对应原作者第三节定义第二条的 arbitrary set of m + 1 subsystems，取 m 为一即任意双失。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于零时权重和为零，不能满足迹一混合。单项和带零权重的分解均符合定义。",
+      "clause": "full-separability",
+      "conclusion": "存在这种表示等价于完全可分，否定它就是本题普通纠缠条件。矩阵逐元素相等即算子相等。",
+      "definitions": "局部密度矩阵由半正定和迹一限定。张量积的计算基矩阵元素为各方元素之积，凸混合为加权和。",
+      "dependencies": "依赖矩阵序表示半正定、单方迹条件及 Finset 乘积的张量坐标公式。有限维时凸包可用有限混合。",
+      "hypotheses": "各方局部基为 Bool，参数 V 取完整标签或丢失集合的补集，固定在本题的有限系统内。",
+      "nonvacuity": "对任意乘积密度矩阵可取一项和权重一，且这里的局部迹一半正定算子例如计算基投影。",
+      "quantifiers": "存在有限项数、整组非负权重及每一项每一方的局部密度矩阵，等式对所有矩阵元素成立。",
+      "scope_and_credit": "原定义中的 separable 在此按全部保留单方的可分性展开。第三节的完全分离类比与此一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "628fce13aacea32219f07b7d2eea3110e4e1ad29060ff961603c1ed1eef8d5d9",
+  "repository": "lean4human/L4H-20261212-004245-1B01-NonexistenceOfPureFiveQubitOneResistantStates",
+  "reviewer_operation": "site-review-LBrkQrc2vOXgnkMKuOl-LCXqoc3woJiteOLggUISS6M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理回读与审核坐标同为 revision 6。冻结 README 的中英纯文本题名及完整题面与管理翻译逐字相符，管理 leanStatement 的 UTF-8 字节与 Target.lean 一致。两种题面各十一处公式在 KaTeX 0.19.1 重新渲染均无错误或警告。原始 PDF 第八页左栏的原句从特定 Majorana 族的失败转入对全部五比特纯态的非存在猜测，第三页右栏的定义以纠缠初态起始，要求任意一失后仍纠缠、任意二失后可分。第十页表一给该例的纯 qudit 构造使用局部维数四。保存的 original-conjecture、form=conjecture 和 targetRegistration.kind=open-question 准确反映所引原版。content.references[2] 已保存 prior-solution，定位至提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 第 522 行的 CycleFiveStrongOneResistance.result，双语定位与 priorCredit 均写明否证方向。该定理给出五环图态的初态及任意单失后的真正多体纠缠，并给出所有双失边缘态的完全可分凸分解。完全可分分解在任一非平凡切分下按两组重排仍是密度矩阵乘积的凸组合，故前两条真正多体纠缠推出题面所需的普通纠缠。三十二个振幅各自的平方模为三十二分之一，满足单位范数。Solution.lean 的 wishpool_disproof 已按字节和源码静态复核，衔接文件的题仓内核回执待核。content.references[1] 指向 Han、Zhang 和 Zhang 的 arXiv:2606.08561v1。固定 Trureturing 档案在 Gap 段将定理 1 定位为所有双比特损失约化态完全可分，并在 Triage 记载普通一抗损结果。当前取证未取得该版全文（本地指定材料无原件，arXiv 访问未能解析域名），因此缺少可直接核对的五环纯态构造及其归一化、初态纠缠和所有单比特损失仍纠缠的具体书面证明位置，也无法独立复核定理 1 的原句和证明。按现存角色保留该条背景引文。",
+  "source_digest": "9534b1fe5c845959f2eda12db7d85f7bcc04deeeced4203f941281e0de64dd4d",
+  "target_id": "proposition"
+}
